@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. Please note that this changelog was added in version 4.0 so documentation on versions prior to that are incomplete.
 
+## [8.1.0] - 2026-12-04
+
+### Changed
+
+- Upgraded `oops-error` to 3.x and switched to its functional API (`oops(...)` instead of `new Oops(...)`). Errors keep the same `category`, `message`, `cause` and `context`. Note that `oops-error` 3.x no longer exports the `Oops` class value, so `instanceof Oops` checks in consumers must use `isOops` from `oops-error`.
+
 ## [8.0.0] - Unreleased
 
 ### Added

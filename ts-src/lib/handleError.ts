@@ -1,4 +1,4 @@
-import { Oops } from 'oops-error'
+import { oops } from 'oops-error'
 
 /** Guards against a chain of SQLExceptions that loops back on itself. */
 const MAX_CHAINED_EXCEPTIONS = 5
@@ -31,7 +31,7 @@ export interface ChainedSqlError {
 
 /**
  * Structured diagnostics of the SQL exception behind an error, available as
- * `context.sqlError` on the Oops. Fields the exception does not provide are
+ * `context.sqlError` on the oops error. Fields the exception does not provide are
  * omitted.
  */
 export interface SqlErrorInfo {
@@ -61,7 +61,7 @@ function withoutMissing<T extends object>(obj: T): T {
  * first message.
  *
  * The message of the exception itself is not included, it is already the
- * message of the Oops.
+ * message of the oops error.
  *
  * Returns undefined when the error is not a SQL exception, i.e. when it has
  * none of these.
@@ -109,7 +109,7 @@ export function handleError(context: { [key: string]: any }) {
     // The Java exception is either wrapped by the bridge or is the error
     // itself, matching how errMsg is resolved above.
     const sqlError = extractSqlErrorInfo(err.cause) || extractSqlErrorInfo(err)
-    throw new Oops({
+    throw oops({
       message,
       context: sqlError ? { ...context, sqlError } : context,
       category,
