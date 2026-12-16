@@ -1,6 +1,6 @@
 {
   "name": "node-jt400",
-  "version": "8.1.1",
+  "version": "8.1.2",
   "description": "JT400 (IBM Toolbox) for NodeJS",
   "keywords": [
     "typescript",
